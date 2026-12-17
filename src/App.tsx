@@ -7,7 +7,7 @@ import { DashboardSkeleton } from './components/ui/Skeleton';
 import { AppProvider, useApp } from './context/AppContext';
 
 function AppShell() {
-  const { status, error, currentUser, dispatch } = useApp();
+  const { status, error, currentUser, retry } = useApp();
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -20,8 +20,8 @@ function AppShell() {
             title="Unable to load dashboard"
             description={error ?? 'Something went wrong while initializing the application.'}
             action={{
-              label: 'Reset demo data',
-              onClick: () => dispatch({ type: 'RESET_DEMO' }),
+              label: 'Retry',
+              onClick: retry,
             }}
           />
         ) : !currentUser ? (

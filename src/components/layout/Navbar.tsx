@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Badge } from '../ui/Badge';
 
 export function Navbar() {
-  const { state, currentUser, dispatch, resetDemo } = useApp();
+  const { state, currentUser, dispatch, resetDemo, simulateError } = useApp();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -40,6 +40,14 @@ export function Navbar() {
             className="min-h-10 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             {state.theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          </button>
+
+          <button
+            type="button"
+            onClick={simulateError}
+            className="min-h-10 rounded-lg border border-slate-200 px-3 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Simulate error
           </button>
 
           <button
@@ -103,6 +111,17 @@ export function Navbar() {
               className="min-h-10 w-full rounded-lg border border-slate-200 px-3 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               {state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                simulateError();
+                setMenuOpen(false);
+              }}
+              className="min-h-10 w-full rounded-lg border border-slate-200 px-3 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              Simulate error
             </button>
 
             <button
