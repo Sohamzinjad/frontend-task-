@@ -25,7 +25,7 @@ export function AssignmentCard({ assignment, studentId, submission }: Assignment
   return (
     <article
       className={clsx(
-        'flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:shadow-sm dark:border-slate-800 dark:bg-slate-900',
+        'animate-in flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:shadow-sm dark:border-slate-800 dark:bg-slate-900',
         overdue && 'border-l-4 border-l-rose-500 dark:border-l-rose-500',
       )}
     >

@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+
 interface ProgressRingProps {
   percent: number;
   size?: number;
@@ -11,10 +13,18 @@ export function ProgressRing({
   strokeWidth = 8,
   label,
 }: ProgressRingProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
   const clamped = Math.max(0, Math.min(100, percent));
+  const displayedPercent = mounted ? clamped : 0;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (clamped / 100) * circumference;
+  const strokeDashoffset = circumference - (displayedPercent / 100) * circumference;
 
   return (
     <div
@@ -44,7 +54,7 @@ export function ProgressRing({
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
-          className="stroke-brand-600 transition-all duration-500 ease-out dark:stroke-brand-500"
+          className="stroke-brand-600 transition-all duration-700 ease-out dark:stroke-brand-500"
         />
       </svg>
       <span className="absolute text-base font-semibold text-slate-900 dark:text-slate-100">

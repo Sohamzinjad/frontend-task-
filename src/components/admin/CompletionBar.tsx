@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { useEffect, useState } from 'react';
 
 interface CompletionBarProps {
   submitted: number;
@@ -7,7 +8,15 @@ interface CompletionBarProps {
 }
 
 export function CompletionBar({ submitted, total, percent }: CompletionBarProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const frameId = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
   const clamped = Math.max(0, Math.min(100, percent));
+  const widthPercent = mounted ? clamped : 0;
 
   return (
     <div className="w-full">
@@ -27,12 +36,12 @@ export function CompletionBar({ submitted, total, percent }: CompletionBarProps)
       >
         <div
           className={clsx(
-            'h-full rounded-full transition-all duration-300',
+            'h-full rounded-full transition-all duration-500 ease-out',
             clamped === 100
               ? 'bg-emerald-500'
               : 'bg-brand-600 dark:bg-brand-500',
           )}
-          style={{ width: `${clamped}%` }}
+          style={{ width: `${widthPercent}%` }}
         />
       </div>
     </div>

@@ -121,7 +121,7 @@ export function AdminDashboard() {
           <p className="text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
             Avg completion
           </p>
-          <p className="mt-2 text-3xl font-bold text-brand-600 dark:text-brand-500">
+          <p className="mt-2 text-3xl font-bold text-brand-600 dark:text-indigo-400">
             {avgCompletion}%
           </p>
         </div>
