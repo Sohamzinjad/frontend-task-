@@ -17,7 +17,7 @@ export function SubmitConfirmFlow({
   status,
   submittedAt,
 }: SubmitConfirmFlowProps) {
-  const { dispatch } = useApp();
+  const { dispatch, announce } = useApp();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [justSubmitted, setJustSubmitted] = useState(false);
 
@@ -26,6 +26,7 @@ export function SubmitConfirmFlow({
       type: 'SUBMIT_ASSIGNMENT',
       payload: { assignmentId: assignment.id, studentId },
     });
+    announce('Assignment marked as submitted.');
     setDialogOpen(false);
     setJustSubmitted(true);
   };

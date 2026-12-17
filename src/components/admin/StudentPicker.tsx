@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { User } from '../../types';
 
 interface StudentPickerProps {
@@ -14,6 +14,7 @@ export function StudentPicker({
   onChange,
   error,
 }: StudentPickerProps) {
+  const searchId = useId();
   const [query, setQuery] = useState('');
 
   const filteredStudents = useMemo(() => {
@@ -55,12 +56,15 @@ export function StudentPicker({
   return (
     <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/50">
       <div className="flex items-center justify-between gap-2">
+        <label htmlFor={searchId} className="sr-only">
+          Search students
+        </label>
         <input
+          id={searchId}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search students..."
-          aria-label="Search students"
           className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
         <button

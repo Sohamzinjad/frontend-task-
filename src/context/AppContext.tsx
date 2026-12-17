@@ -25,6 +25,7 @@ export interface AppContextValue {
   resetDemo: () => void;
   retry: () => void;
   simulateError: () => void;
+  announce: (message: string) => void;
 }
 
 const EMPTY_STATE: AppState = {
@@ -41,6 +42,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, EMPTY_STATE);
   const [status, setStatus] = useState<AppLoadStatus>('loading');
   const [error, setError] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState('');
   const requestIdRef = useRef(0);
 
   const loadFromApi = useCallback((options: GetInitialStateOptions = {}) => {
@@ -100,6 +102,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     loadFromApi({ simulateError: true });
   }, [loadFromApi]);
 
+  const announce = useCallback((message: string) => {
+    setAnnouncement('');
+    requestAnimationFrame(() => {
+      setAnnouncement(message);
+    });
+  }, []);
+
   return (
     <AppContext.Provider
       value={{
@@ -111,9 +120,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
         resetDemo,
         retry,
         simulateError,
+        announce,
       }}
     >
       {children}
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </div>
     </AppContext.Provider>
   );
 }
