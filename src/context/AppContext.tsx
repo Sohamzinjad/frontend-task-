@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 import { getInitialState } from '../services/api';
-import { saveState } from '../services/storage';
+import { clearState, saveState } from '../services/storage';
 import type { AppState, User } from '../types';
 import { appReducer, type AppAction } from './reducer';
 
@@ -20,6 +20,7 @@ export interface AppContextValue {
   error: string | null;
   currentUser: User | null;
   dispatch: Dispatch<AppAction>;
+  resetDemo: () => void;
 }
 
 const EMPTY_STATE: AppState = {
@@ -65,8 +66,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const currentUser = state.users.find((user) => user.id === state.currentUserId) ?? null;
 
+  const resetDemo = () => {
+    clearState();
+    dispatch({ type: 'RESET_DEMO' });
+    setError(null);
+    setStatus('ready');
+  };
+
   return (
-    <AppContext.Provider value={{ state, status, error, currentUser, dispatch }}>
+    <AppContext.Provider
+      value={{ state, status, error, currentUser, dispatch, resetDemo }}
+    >
       {children}
     </AppContext.Provider>
   );

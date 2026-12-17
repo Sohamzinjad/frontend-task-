@@ -34,7 +34,7 @@ export function SubmitConfirmFlow({
     const formattedDate = submittedAt ? formatDisplayDate(submittedAt) : 'today';
     return (
       <div
-        className={`inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 ${
+        className={`inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 ${
           justSubmitted ? 'animate-check-pop' : ''
         }`}
       >
@@ -60,7 +60,7 @@ export function SubmitConfirmFlow({
       <button
         type="button"
         onClick={() => setDialogOpen(true)}
-        className="inline-flex w-full items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
+        className="inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900"
       >
         Yes, I have submitted
       </button>

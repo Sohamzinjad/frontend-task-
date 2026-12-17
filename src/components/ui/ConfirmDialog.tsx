@@ -77,7 +77,7 @@ export function ConfirmDialog({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {cancelLabel}
           </button>
@@ -86,7 +86,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             className={clsx(
-              'rounded-lg px-4 py-2 text-sm font-medium text-white shadow-xs transition focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
+              'min-h-10 rounded-lg px-4 py-2 text-sm font-medium text-white shadow-xs transition focus:outline-none focus:ring-2 focus:ring-offset-2 dark:focus:ring-offset-slate-900',
               variant === 'danger'
                 ? 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500'
                 : 'bg-brand-600 hover:bg-brand-700 focus:ring-brand-500',

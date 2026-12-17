@@ -61,18 +61,18 @@ export function StudentPicker({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search students..."
           aria-label="Search students"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
         <button
           type="button"
           onClick={handleSelectAllToggle}
-          className="shrink-0 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="min-h-10 shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           {allVisibleSelected ? 'Deselect all' : 'Select all'}
         </button>
       </div>
 
-      <div className="max-h-40 space-y-1 overflow-y-auto pr-1">
+      <div className="max-h-44 space-y-1 overflow-y-auto pr-1">
         {filteredStudents.length === 0 ? (
           <p className="py-3 text-center text-xs text-slate-500 dark:text-slate-400">
             No students match "{query}"
@@ -81,7 +81,7 @@ export function StudentPicker({
           filteredStudents.map((student) => (
             <label
               key={student.id}
-              className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition hover:bg-white dark:hover:bg-slate-900"
+              className="flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm transition hover:bg-white dark:hover:bg-slate-900"
             >
               <input
                 type="checkbox"
