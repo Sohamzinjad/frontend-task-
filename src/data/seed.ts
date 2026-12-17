@@ -12,13 +12,13 @@ export function daysFromNow(days: number): string {
 }
 
 const SEED_USERS: User[] = [
-  { id: 'admin-1', name: 'Prof. Mehta', email: 'mehta@joineazy.edu', role: 'admin' },
-  { id: 'admin-2', name: 'Prof. Iyer', email: 'iyer@joineazy.edu', role: 'admin' },
-  { id: 'student-1', name: 'Aarav Sharma', email: 'aarav@joineazy.edu', role: 'student' },
-  { id: 'student-2', name: 'Diya Patel', email: 'diya@joineazy.edu', role: 'student' },
-  { id: 'student-3', name: 'Rohan Verma', email: 'rohan@joineazy.edu', role: 'student' },
-  { id: 'student-4', name: 'Ananya Nair', email: 'ananya@joineazy.edu', role: 'student' },
-  { id: 'student-5', name: 'Kabir Singh', email: 'kabir@joineazy.edu', role: 'student' },
+  { id: 'admin-1', name: 'Prof. Mehta', email: 'mehta@example.edu', role: 'admin' },
+  { id: 'admin-2', name: 'Prof. Iyer', email: 'iyer@example.edu', role: 'admin' },
+  { id: 'student-1', name: 'Aarav Sharma', email: 'aarav@example.edu', role: 'student' },
+  { id: 'student-2', name: 'Diya Patel', email: 'diya@example.edu', role: 'student' },
+  { id: 'student-3', name: 'Rohan Verma', email: 'rohan@example.edu', role: 'student' },
+  { id: 'student-4', name: 'Ananya Nair', email: 'ananya@example.edu', role: 'student' },
+  { id: 'student-5', name: 'Kabir Singh', email: 'kabir@example.edu', role: 'student' },
 ];
 
 const PRE_SUBMITTED_PAIRS: ReadonlySet<string> = new Set([

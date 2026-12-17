@@ -44,13 +44,13 @@ The app uses a persona switcher (no password required) seeded from [`src/data/se
 
 | Name | Email | Role | ID |
 | --- | --- | --- | --- |
-| Prof. Mehta | `mehta@joineazy.edu` | `admin` | `admin-1` |
-| Prof. Iyer | `iyer@joineazy.edu` | `admin` | `admin-2` |
-| Aarav Sharma | `aarav@joineazy.edu` | `student` | `student-1` |
-| Diya Patel | `diya@joineazy.edu` | `student` | `student-2` |
-| Rohan Verma | `rohan@joineazy.edu` | `student` | `student-3` |
-| Ananya Nair | `ananya@joineazy.edu` | `student` | `student-4` |
-| Kabir Singh | `kabir@joineazy.edu` | `student` | `student-5` |
+| Prof. Mehta | `mehta@example.edu` | `admin` | `admin-1` |
+| Prof. Iyer | `iyer@example.edu` | `admin` | `admin-2` |
+| Aarav Sharma | `aarav@example.edu` | `student` | `student-1` |
+| Diya Patel | `diya@example.edu` | `student` | `student-2` |
+| Rohan Verma | `rohan@example.edu` | `student` | `student-3` |
+| Ananya Nair | `ananya@example.edu` | `student` | `student-4` |
+| Kabir Singh | `kabir@example.edu` | `student` | `student-5` |
 
 ---
 

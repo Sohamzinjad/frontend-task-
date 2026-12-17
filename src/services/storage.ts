@@ -1,7 +1,7 @@
 import type { AppState, Assignment, Submission, User } from '../types';
 
 const KEY = 'joineazy:v1';
-const STORAGE_VERSION = 1;
+const STORAGE_VERSION = 2;
 
 interface StoredPayload {
   version: number;

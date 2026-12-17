@@ -27,7 +27,7 @@ describe('storage service', () => {
 
     localStorage.setItem(
       'joineazy:v1',
-      JSON.stringify({ version: 1, data: { users: 'bad-shape' } }),
+      JSON.stringify({ version: 2, data: { users: 'bad-shape' } }),
     );
     expect(loadState()).toBeNull();
   });
