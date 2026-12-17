@@ -1,3 +1,4 @@
+import { AdminDashboard } from './components/admin/AdminDashboard';
 import { LoginView } from './components/auth/LoginView';
 import { Navbar } from './components/layout/Navbar';
 import { StudentDashboard } from './components/student/StudentDashboard';
@@ -28,14 +29,7 @@ function AppShell() {
         ) : currentUser.role === 'student' ? (
           <StudentDashboard />
         ) : (
-          <EmptyState
-            title={`Signed in as ${currentUser.name}`}
-            description="Admin dashboard view is coming in the next phase. Switch to a student account to view the student dashboard."
-            action={{
-              label: 'Switch user',
-              onClick: () => dispatch({ type: 'LOGOUT' }),
-            }}
-          />
+          <AdminDashboard />
         )}
       </main>
     </div>
