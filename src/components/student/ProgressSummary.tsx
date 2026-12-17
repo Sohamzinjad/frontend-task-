@@ -77,12 +77,12 @@ export function ProgressSummary({ state, studentId }: ProgressSummaryProps) {
           </span>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-1.5">
+        <div className="mt-4 grid grid-cols-3 gap-1.5 md:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-xl bg-amber-50/80 px-1.5 py-2 text-center dark:bg-amber-500/10">
             <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
               {pendingCount}
             </p>
-            <p className="truncate text-[10px] font-medium text-amber-700/80 lg:text-[11px] dark:text-amber-400/80">
+            <p className="text-[11px] font-medium text-amber-700/80 dark:text-amber-400/80">
               Pending
             </p>
           </div>
@@ -90,15 +90,15 @@ export function ProgressSummary({ state, studentId }: ProgressSummaryProps) {
             <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">
               {overdueCount}
             </p>
-            <p className="truncate text-[10px] font-medium text-rose-600/80 lg:text-[11px] dark:text-rose-400/80">
+            <p className="text-[11px] font-medium text-rose-600/80 dark:text-rose-400/80">
               Overdue
             </p>
           </div>
-          <div className="rounded-xl bg-emerald-50/80 px-1.5 py-2 text-center dark:bg-emerald-500/10">
+          <div className="rounded-xl bg-emerald-50/80 px-1.5 py-2 text-center md:col-span-2 lg:col-span-1 dark:bg-emerald-500/10">
             <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
               {submittedCount}
             </p>
-            <p className="truncate text-[10px] font-medium text-emerald-600/80 lg:text-[11px] dark:text-emerald-400/80">
+            <p className="text-[11px] font-medium text-emerald-600/80 dark:text-emerald-400/80">
               Submitted
             </p>
           </div>
